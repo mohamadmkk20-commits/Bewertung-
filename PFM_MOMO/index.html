@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persönliches Bewertungsportal</title>
+  <meta name="description" content="Persönliches Bewertungsportal für Feedback im medizinischen Ausbildungsbereich." />
+  <style>
+    :root{
+      --primary:#0f766e;
+      --secondary:#2563eb;
+      --bg1:#e0f2fe;
+      --bg2:#f8fafc;
+      --bg3:#eefcf8;
+      --nav-bg:#ffffff;
+      --nav-text:#0f172a;
+      --hero-card-bg:#ffffff;
+      --panel-bg:#ffffff;
+      --card:#ffffff;
+      --card-border:#e2e8f0;
+      --input-bg:#ffffff;
+      --input-text:#0f172a;
+      --text:#0f172a;
+      --muted:#64748b;
+      --button-text:#ffffff;
+      --star:#f59e0b;
+      --thanks-bg:#dcfce7;
+      --thanks-text:#166534;
+      --soft:#e0f2fe;
+      --danger:#dc2626;
+      --success:#16a34a;
+      --shadow:0 22px 60px rgba(15,23,42,.12);
+      --radius:28px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,Helvetica,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:radial-gradient(circle at top left,var(--bg1) 0,var(--bg2) 38%,var(--bg3) 100%);color:var(--text);min-height:100vh;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font:inherit}
+    .topbar{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 28px));z-index:50;background:color-mix(in srgb,var(--nav-bg) 82%,transparent);color:var(--nav-text);backdrop-filter:blur(18px);border:1px solid rgba(148,163,184,.28);box-shadow:0 12px 40px rgba(15,23,42,.08);border-radius:999px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;white-space:nowrap}.brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;box-shadow:0 8px 24px rgba(37,99,235,.22)}
+    .nav-actions{display:flex;align-items:center;gap:8px}.pill-btn{border:0;border-radius:999px;padding:11px 16px;cursor:pointer;background:color-mix(in srgb,var(--primary) 10%,white);color:var(--nav-text);font-weight:700;transition:.2s}.pill-btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(15,23,42,.08)}.primary-btn{background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--button-text)}.ghost-btn{background:color-mix(in srgb,var(--text) 7%,transparent)}
+    .hero{padding:122px 18px 42px;position:relative}.hero-wrap{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}.hero-card{background:color-mix(in srgb,var(--hero-card-bg) 76%,transparent);border:1px solid rgba(148,163,184,.22);backdrop-filter:blur(18px);border-radius:var(--radius);padding:38px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-card:before{content:"";position:absolute;inset:-120px auto auto -90px;width:260px;height:260px;background:linear-gradient(135deg,var(--primary),var(--secondary));filter:blur(52px);opacity:.22;border-radius:50%}.tag{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);font-weight:800;margin-bottom:18px}.hero h1{font-size:clamp(33px,6vw,62px);line-height:1.02;letter-spacing:-1.5px;margin-bottom:16px}.hero h1 span{background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;color:transparent}.lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:680px;margin-bottom:24px}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.mini{background:var(--card);border:1px solid var(--card-border);border-radius:22px;padding:16px;min-height:94px}.mini b{display:block;font-size:22px;color:var(--primary);margin-bottom:4px}.mini span{font-size:13px;color:var(--muted)}
+    .slider-card{position:relative;min-height:540px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#0f172a}.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease,transform 6s ease;transform:scale(1.05)}.slide.active{opacity:1;transform:scale(1)}.slider-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.14),rgba(15,23,42,.72))}.profile-floating{position:absolute;left:22px;right:22px;bottom:22px;background:color-mix(in srgb,var(--panel-bg) 90%,transparent);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.4);border-radius:26px;padding:22px;box-shadow:0 18px 48px rgba(0,0,0,.18)}.profile-name{font-size:28px;font-weight:900;margin-bottom:8px}.profile-role{color:var(--primary);font-weight:800;margin-bottom:12px}.profile-text{color:var(--muted);line-height:1.7}
+    section{padding:34px 18px}.container{width:min(1120px,100%);margin:auto}.section-title{font-size:clamp(28px,4vw,42px);letter-spacing:-.8px;margin-bottom:12px}.section-sub{color:var(--muted);line-height:1.7;max-width:760px;margin-bottom:24px}.competencies{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.competency{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:22px;box-shadow:0 14px 36px rgba(15,23,42,.06)}.competency .icon{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,rgba(15,118,110,.14),rgba(37,99,235,.14));display:grid;place-items:center;margin-bottom:14px}.competency h3{margin-bottom:8px}.competency p{color:var(--muted);line-height:1.65;font-size:14px}
+    .rating-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}.info-panel,.rating-panel,.admin-shell{background:color-mix(in srgb,var(--panel-bg) 84%,transparent);backdrop-filter:blur(14px);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}.info-panel ul{list-style:none;display:grid;gap:12px;margin-top:18px}.info-panel li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);line-height:1.6}.check{color:var(--success);font-weight:900}.rating-panel form{display:grid;gap:16px}.field label{display:block;font-weight:800;margin-bottom:8px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--card-border);background:var(--input-bg);border-radius:18px;padding:14px 16px;outline:none;transition:.2s;color:var(--input-text)}.field textarea{min-height:120px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(15,118,110,.12)}.stars{display:flex;gap:8px;flex-direction:row-reverse;justify-content:flex-end}.stars input{display:none}.stars label{font-size:38px;cursor:pointer;color:#cbd5e1;transition:.18s}.stars label:hover,.stars label:hover ~ label,.stars input:checked ~ label{color:var(--star);transform:scale(1.06)}.submit{border:0;border-radius:18px;padding:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--button-text);font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 14px 34px rgba(37,99,235,.22)}.submit:hover{filter:brightness(1.05)}.thanks{display:none;margin-top:14px;border-radius:20px;padding:16px;background:var(--thanks-bg);color:var(--thanks-text);font-weight:900;text-align:center}.reviews-public{display:none;margin-top:22px}.review-card{background:var(--card);border:1px solid var(--card-border);border-radius:22px;padding:18px;margin-bottom:12px}.review-card small{color:var(--muted)}.review-stars{color:var(--star);margin:6px 0}
+    .footer{padding:34px 18px 70px;text-align:center;color:var(--muted)}.admin-open{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;background:#0f172a;color:white;padding:13px 18px;font-weight:900;box-shadow:0 18px 40px rgba(15,23,42,.22);cursor:pointer}.modal{position:fixed;inset:0;background:rgba(15,23,42,.56);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-card{width:min(1040px,100%);max-height:90vh;overflow:auto;background:#f8fafc;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.28);padding:24px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.admin-section{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:18px}.admin-section h3{margin-bottom:14px}.admin-section .field{margin-bottom:12px}.row{display:flex;gap:10px}.row>*{flex:1}.small-btn{border:0;border-radius:14px;padding:12px 14px;font-weight:900;cursor:pointer;background:#e2e8f0}.danger{background:#fee2e2;color:#991b1b}.save{background:#dcfce7;color:#166534}.image-list{display:grid;gap:8px}.image-item{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:8px}.image-item span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#475569;font-size:13px}.hidden{display:none!important}.login-box{width:min(420px,100%);background:white;border-radius:28px;padding:24px;box-shadow:var(--shadow)}.login-box h2{margin-bottom:10px}.login-box p{color:#64748b;line-height:1.6;margin-bottom:16px}.setup-note{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:16px;padding:12px;margin-bottom:12px;line-height:1.5}.toggle-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;color:#334155;font-weight:700}.toggle-line input{width:22px;height:22px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.admin-tabs button{border:0;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;background:#e2e8f0}.admin-tabs button.active{background:#0f172a;color:white}.color-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.color-field{display:grid;grid-template-columns:1fr 52px;gap:10px;align-items:center;border:1px solid #e2e8f0;border-radius:16px;padding:10px;background:#f8fafc}.color-field label{font-size:13px;font-weight:900}.color-field input{width:52px;height:38px;border:0;background:transparent;cursor:pointer;padding:0}.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.preset-row button{border:1px solid #dbe5ef;border-radius:999px;padding:9px 12px;background:white;font-weight:900;cursor:pointer}
+    .preview-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.preview-wrap{position:sticky;top:12px}.live-preview{border:1px solid #dbe5ef;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 45px rgba(15,23,42,.10)}.preview-top{height:16px;background:linear-gradient(135deg,var(--preview-primary,var(--primary)),var(--preview-secondary,var(--secondary)))}.preview-body{padding:14px}.preview-mini-hero{min-height:180px;border-radius:18px;padding:16px;color:white;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:linear-gradient(180deg,rgba(15,23,42,.08),rgba(15,23,42,.76)),var(--preview-image);background-size:cover;background-position:center}.preview-mini-hero h4{font-size:18px;line-height:1.2}.preview-mini-hero p{font-size:12px;line-height:1.45;opacity:.92}.preview-chip{align-self:flex-start;border-radius:999px;background:rgba(255,255,255,.22);padding:6px 9px;font-weight:800;font-size:11px}.preview-mini-card{margin-top:12px;border:1px solid #e2e8f0;border-radius:16px;padding:12px}.preview-mini-card strong{display:block;margin-bottom:5px}.preview-mini-skills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.preview-mini-skills span{background:#eef2ff;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:800}.preview-state{margin-top:10px;color:#64748b;font-size:13px;line-height:1.5}.unsaved-badge{display:none;margin-inline-start:8px;background:#fef3c7;color:#92400e;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:900}.unsaved-badge.show{display:inline-block}
+    @media(max-width:880px){.hero-wrap,.rating-layout,.admin-grid{grid-template-columns:1fr}.slider-card{min-height:430px}.competencies{grid-template-columns:1fr}.mini-grid{grid-template-columns:1fr}.hero-card{padding:26px}.topbar{top:10px}.brand span{display:none}.nav-actions .ghost-btn{display:none}.profile-floating{left:14px;right:14px;bottom:14px}.profile-name{font-size:23px}.rating-panel,.info-panel{padding:22px}.stars label{font-size:34px}}
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand"><div class="brand-mark">✚</div><span id="navBrand">Persönliches Bewertungsportal</span></div>
+    <div class="nav-actions"><a class="pill-btn ghost-btn" href="#about" id="navAbout">Über mich</a><a class="pill-btn primary-btn" href="#rating" id="navRate">Bewerten</a></div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="hero-wrap">
+        <div class="hero-card">
+          <div class="tag" id="heroTag">Medizinische Ausbildung · Pflege · Teamarbeit</div>
+          <h1 id="heroTitle">Feedback für meine Arbeit in der <span>medizinischen Praxis</span></h1>
+          <p class="lead" id="heroLead">Diese persönliche Bewertungsseite hilft mir, meine fachliche und menschliche Entwicklung im medizinischen Bereich besser zu reflektieren.</p>
+          <div class="mini-grid">
+            <div class="mini"><b id="stat1Num">01</b><span id="stat1Text">Respektvolle Zusammenarbeit</span></div>
+            <div class="mini"><b id="stat2Num">02</b><span id="stat2Text">Sichere Lernumgebung</span></div>
+            <div class="mini"><b id="stat3Num">03</b><span id="stat3Text">Professionelles Feedback</span></div>
+          </div>
+        </div>
+        <div class="slider-card" id="sliderCard">
+          <div id="slides"></div><div class="slider-overlay"></div>
+          <div class="profile-floating">
+            <div class="profile-name" id="personName">Mohamad Mohamad</div>
+            <div class="profile-role" id="personRole">Auszubildender im medizinischen Bereich</div>
+            <div class="profile-text" id="personText">Ich möchte lernen, Verantwortung übernehmen und mich sicher sowie wertgeschätzt im Team und auf der Station fühlen.</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title" id="aboutTitle">Worum geht es auf dieser Seite?</h2>
+        <p class="section-sub" id="aboutText">Diese Seite ist keine allgemeine Plattform. Sie ist meine persönliche Feedback-Seite. Rückmeldungen helfen mir, meine Kommunikation, Pflegekompetenz und Zusammenarbeit im Team weiterzuentwickeln.</p>
+        <div class="competencies" id="competencies"></div>
+      </div>
+    </section>
+
+    <section id="rating">
+      <div class="container rating-layout">
+        <div class="info-panel">
+          <h2 class="section-title" id="ratingInfoTitle">Dein Feedback unterstützt meine Entwicklung.</h2>
+          <p class="section-sub" id="ratingInfoText">Bitte bewerte ehrlich, respektvoll und konstruktiv. Dein Feedback ist für mich wichtig, damit ich mich fachlich und menschlich verbessern kann.</p>
+          <ul id="bulletList"></ul>
+        </div>
+        <div class="rating-panel">
+          <h2 class="section-title" id="formTitle">Bewertung abgeben</h2>
+          <form name="personal-medical-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="ratingForm">
+            <input type="hidden" name="form-name" value="personal-medical-feedback" />
+            <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+            <div class="field"><label for="visitorName" id="nameLabel">Name optional</label><input id="visitorName" name="name" type="text" placeholder="Dein Name oder anonym" /></div>
+            <div class="field"><label id="ratingLabel">Gesamtbewertung</label><div class="stars"><input type="radio" name="rating" id="star5" value="5" required><label for="star5">★</label><input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label><input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label><input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label><input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label></div></div>
+            <div class="field"><label for="category" id="categoryLabel">Feedback-Bereich</label><select id="category" name="category"><option>Teamarbeit</option><option>Kommunikation</option><option>Umgang mit Patientinnen und Patienten</option><option>Lernbereitschaft</option><option>Verantwortungsbewusstsein</option><option>Allgemeiner Eindruck</option></select></div>
+            <div class="field"><label for="comment" id="commentLabel">Kommentar</label><textarea id="comment" name="comment" placeholder="Was ist dir positiv aufgefallen? Was kann ich verbessern?" required></textarea></div>
+            <button class="submit" type="submit" id="submitText">Feedback senden</button>
+            <div class="thanks" id="thanksBox">Vielen Dank für deine Bewertung. Deine Rückmeldung hilft mir sehr.</div>
+          </form>
+          <div class="reviews-public" id="reviewsPublic"><h3 id="publicTitle">Öffentliche Bewertungen</h3><div id="publicReviewsList"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footerText">© Persönliches Bewertungsportal · Medizinische Ausbildung</footer>
+  <button class="admin-open" onclick="openAdmin()">Admin</button>
+
+  <div class="modal" id="adminModal">
+    <div id="loginView" class="login-box">
+      <h2 id="loginTitle">Admin-Bereich</h2>
+      <p id="loginHelp">Melde dich an, um Inhalte, Bilder und Einstellungen zu ändern.</p>
+      <div class="setup-note" id="setupNote">Erste Einrichtung: Lege jetzt dein eigenes Admin-Passwort fest. Es wird kein Standardpasswort angezeigt.</div>
+      <div class="field"><label id="passwordLabel">Passwort</label><input id="adminPasswordInput" type="password" autocomplete="current-password" /></div>
+      <div class="row"><button class="small-btn save" onclick="adminLogin()" id="loginButton">Einloggen / Einrichten</button><button class="small-btn" onclick="closeAdmin()">Schließen</button></div>
+    </div>
+
+    <div id="adminView" class="modal-card hidden">
+      <div class="admin-head"><div><h2>Admin-Steuerung</h2><p style="color:#64748b;margin-top:4px">Hier steuerst du fast alles, was Besucher sehen.</p></div><button class="small-btn" onclick="closeAdmin()">Schließen</button></div>
+      <div class="admin-tabs"><button class="active" onclick="showTab('content',this)">Inhalte</button><button onclick="showTab('images',this)">Bilder</button><button onclick="showTab('design',this)">Design</button><button onclick="showTab('security',this)">Passwort</button></div>
+
+      <div id="tab-content" class="tab admin-grid">
+        <div class="admin-section"><h3>Hauptbereich</h3>
+          <div class="field"><label>Name</label><input id="setPersonName"></div><div class="field"><label>Rolle</label><input id="setPersonRole"></div><div class="field"><label>Profiltext</label><textarea id="setPersonText"></textarea></div><div class="field"><label>Hero-Titel</label><textarea id="setHeroTitle"></textarea></div><div class="field"><label>Hero-Beschreibung</label><textarea id="setHeroLead"></textarea></div>
+        </div>
+        <div class="admin-section"><h3>Texte & Fähigkeiten</h3>
+          <div class="field"><label>Über-mich Titel</label><input id="setAboutTitle"></div><div class="field"><label>Über-mich Text</label><textarea id="setAboutText"></textarea></div><div class="field"><label>Kompetenzen, je eine pro Zeile</label><textarea id="setCompetencies"></textarea></div><div class="field"><label>Hinweise, je eine pro Zeile</label><textarea id="setBullets"></textarea></div><button class="small-btn save" onclick="saveSettings()">Änderungen speichern</button>
+        </div>
+      </div>
+
+      <div id="tab-images" class="tab admin-grid hidden">
+        <div class="admin-section"><h3>Bild hinzufügen</h3>
+          <div class="field"><label>Bild-URL</label><input id="imageUrl" placeholder="https://..."></div><button class="small-btn save" onclick="addImageUrl()">URL hinzufügen</button><hr style="border:0;border-top:1px solid #e2e8f0;margin:16px 0"><div class="field"><label>Bild vom Gerät hochladen</label><input id="imageFile" type="file" accept="image/*"></div><button class="small-btn save" onclick="addImageFile()">Bild lokal speichern</button><p style="color:#64748b;line-height:1.6;margin-top:10px;font-size:14px">Hinweis: Lokal hochgeladene Bilder werden im Browser gespeichert. Für eine dauerhaft gleiche Anzeige auf allen Geräten nutze am besten Bild-URLs.</p>
+        </div>
+        <div class="admin-section"><h3>Aktive Slider-Bilder</h3><div class="image-list" id="adminImageList"></div></div>
+      </div>
+
+      <div id="tab-design" class="tab admin-grid hidden">
+        <div class="admin-section"><h3>Alle Farben der Hauptseite <span id="unsavedBadge" class="unsaved-badge">nicht gespeichert</span></h3>
+          <div class="preset-row"><button onclick="setPreset('medical')">Medizinisch</button><button onclick="setPreset('dark')">Dunkel</button><button onclick="setPreset('warm')">Warm</button><button onclick="setPreset('clean')">Clean</button></div>
+          <div class="color-grid">
+            <div class="color-field"><label>Primärfarbe</label><input id="setPrimary" type="color"></div>
+            <div class="color-field"><label>Sekundärfarbe</label><input id="setSecondary" type="color"></div>
+            <div class="color-field"><label>Hintergrund 1</label><input id="setBg1" type="color"></div>
+            <div class="color-field"><label>Hintergrund 2</label><input id="setBg2" type="color"></div>
+            <div class="color-field"><label>Hintergrund 3</label><input id="setBg3" type="color"></div>
+            <div class="color-field"><label>Textfarbe</label><input id="setText" type="color"></div>
+            <div class="color-field"><label>Nebentext</label><input id="setMuted" type="color"></div>
+            <div class="color-field"><label>Navigation</label><input id="setNavBg" type="color"></div>
+            <div class="color-field"><label>Hero-Karte</label><input id="setHeroCardBg" type="color"></div>
+            <div class="color-field"><label>Boxen/Formular</label><input id="setPanelBg" type="color"></div>
+            <div class="color-field"><label>Karten</label><input id="setCard" type="color"></div>
+            <div class="color-field"><label>Rahmen</label><input id="setCardBorder" type="color"></div>
+            <div class="color-field"><label>Eingabefelder</label><input id="setInputBg" type="color"></div>
+            <div class="color-field"><label>Button-Text</label><input id="setButtonText" type="color"></div>
+            <div class="color-field"><label>Sterne</label><input id="setStar" type="color"></div>
+            <div class="color-field"><label>Danke-Box</label><input id="setThanksBg" type="color"></div>
+          </div>
+          <div class="preview-tools"><button class="small-btn" onclick="applyPreview()">Vorschau testen</button><button class="small-btn" onclick="cancelPreview()">Vorschau zurücksetzen</button><button class="small-btn save" onclick="saveSettings()">Design speichern</button></div><p class="preview-state">Alle Farbänderungen siehst du sofort als Test auf der echten Seite. Erst mit „Design speichern“ werden sie dauerhaft.</p></div>
+        <div class="admin-section preview-wrap"><h3>Live-Vorschau der Besucher-Seite</h3><div class="live-preview" id="livePreview"><div class="preview-top"></div><div class="preview-body"><div class="preview-mini-hero" id="previewHero"><span class="preview-chip" id="previewTag"></span><h4 id="previewTitle"></h4><p id="previewLead"></p></div><div class="preview-mini-card"><strong id="previewName"></strong><p id="previewRole" style="color:#64748b;font-size:13px"></p><div class="preview-mini-skills" id="previewSkills"></div></div></div></div></div>
+        <div class="admin-section"><h3>Bewertungen</h3><label class="toggle-line">Öffentliche Bewertungen anzeigen <input id="setShowPublic" type="checkbox"></label><label class="toggle-line">Besuchername optional anzeigen <input id="setShowName" type="checkbox"></label><p style="color:#64748b;line-height:1.6;margin-top:10px">Private echte Einsendungen findest du nach dem Hochladen in Netlify unter Forms.</p><button class="small-btn save" onclick="saveSettings()">Einstellungen speichern</button></div>
+      </div>
+
+      <div id="tab-security" class="tab admin-grid hidden">
+        <div class="admin-section"><h3>Passwort ändern</h3><div class="field"><label>Neues Passwort</label><input id="newPassword" type="password"></div><div class="field"><label>Neues Passwort wiederholen</label><input id="repeatPassword" type="password"></div><button class="small-btn save" onclick="changePassword()">Passwort ändern</button></div>
+        <div class="admin-section"><h3>Admin-Sitzung</h3><button class="small-btn danger" onclick="logoutAdmin()">Ausloggen</button><button class="small-btn" onclick="resetAll()" style="margin-left:8px">Seite zurücksetzen</button></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const defaultSettings={
+  primary:'#0f766e',secondary:'#2563eb',bg1:'#e0f2fe',bg2:'#f8fafc',bg3:'#eefcf8',text:'#0f172a',muted:'#64748b',navBg:'#ffffff',navText:'#0f172a',heroCardBg:'#ffffff',panelBg:'#ffffff',card:'#ffffff',cardBorder:'#e2e8f0',inputBg:'#ffffff',inputText:'#0f172a',buttonText:'#ffffff',star:'#f59e0b',thanksBg:'#dcfce7',thanksText:'#166534',navBrand:'Persönliches Bewertungsportal',heroTag:'Medizinische Ausbildung · Pflege · Teamarbeit',heroTitle:'Feedback für meine Arbeit in der <span>medizinischen Praxis</span>',heroLead:'Diese persönliche Bewertungsseite hilft mir, meine fachliche und menschliche Entwicklung im medizinischen Bereich besser zu reflektieren.',personName:'Mohamad Mohamad',personRole:'Auszubildender im medizinischen Bereich',personText:'Ich möchte lernen, Verantwortung übernehmen und mich sicher sowie wertgeschätzt im Team und auf der Station fühlen.',aboutTitle:'Worum geht es auf dieser Seite?',aboutText:'Diese Seite ist keine allgemeine Plattform. Sie ist meine persönliche Feedback-Seite. Rückmeldungen helfen mir, meine Kommunikation, Pflegekompetenz und Zusammenarbeit im Team weiterzuentwickeln.',ratingInfoTitle:'Dein Feedback unterstützt meine Entwicklung.',ratingInfoText:'Bitte bewerte ehrlich, respektvoll und konstruktiv. Dein Feedback ist für mich wichtig, damit ich mich fachlich und menschlich verbessern kann.',formTitle:'Bewertung abgeben',footerText:'© Persönliches Bewertungsportal · Medizinische Ausbildung',stat1Num:'01',stat1Text:'Respektvolle Zusammenarbeit',stat2Num:'02',stat2Text:'Sichere Lernumgebung',stat3Num:'03',stat3Text:'Professionelles Feedback',showPublic:false,showName:true,
+  competencies:['Teamarbeit und respektvoller Umgang','Kommunikation mit Patientinnen, Patienten und Team','Lernbereitschaft und Verantwortungsbewusstsein','Empathie im pflegerischen Alltag','Zuverlässigkeit auf der Station','Professionelles Auftreten'],
+  bullets:['Deine Bewertung bleibt respektvoll und konstruktiv.','Die Rückmeldung hilft mir bei meiner Entwicklung in der Ausbildung.','Ich nutze Feedback, um sicherer und professioneller zu werden.'],
+  images:['https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1200&q=80']
+};
+let settings=JSON.parse(localStorage.getItem('portalSettings')||'null')||defaultSettings;
+let slideIndex=0,slideTimer=null;
+function saveLocal(){localStorage.setItem('portalSettings',JSON.stringify(settings));}
+function escapeHtml(s){return String(s||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function setText(id,val){const el=document.getElementById(id);if(el)el.textContent=val||''}
+function applyTheme(d){const map={primary:'--primary',secondary:'--secondary',bg1:'--bg1',bg2:'--bg2',bg3:'--bg3',text:'--text',muted:'--muted',navBg:'--nav-bg',navText:'--nav-text',heroCardBg:'--hero-card-bg',panelBg:'--panel-bg',card:'--card',cardBorder:'--card-border',inputBg:'--input-bg',inputText:'--input-text',buttonText:'--button-text',star:'--star',thanksBg:'--thanks-bg',thanksText:'--thanks-text'};Object.entries(map).forEach(([k,v])=>document.documentElement.style.setProperty(v,d[k]||defaultSettings[k]));}
+function render(){applyTheme(settings);setText('navBrand',settings.navBrand);setText('heroTag',settings.heroTag);document.getElementById('heroTitle').innerHTML=settings.heroTitle;setText('heroLead',settings.heroLead);setText('personName',settings.personName);setText('personRole',settings.personRole);setText('personText',settings.personText);setText('aboutTitle',settings.aboutTitle);setText('aboutText',settings.aboutText);setText('ratingInfoTitle',settings.ratingInfoTitle);setText('ratingInfoText',settings.ratingInfoText);setText('formTitle',settings.formTitle);setText('footerText',settings.footerText);['stat1Num','stat1Text','stat2Num','stat2Text','stat3Num','stat3Text'].forEach(id=>setText(id,settings[id]));
+  document.getElementById('competencies').innerHTML=settings.competencies.map(x=>`<div class="competency"><div class="icon">✚</div><h3>${escapeHtml(x)}</h3><p>Dieser Bereich ist Teil meiner persönlichen und professionellen Entwicklung.</p></div>`).join('');
+  document.getElementById('bulletList').innerHTML=settings.bullets.map(x=>`<li><span class="check">✓</span><span>${escapeHtml(x)}</span></li>`).join('');
+  document.getElementById('visitorName').parentElement.style.display=settings.showName?'block':'none';
+  document.getElementById('reviewsPublic').style.display=settings.showPublic?'block':'none';renderSlides();renderAdminImageList();fillAdmin();}
+function renderSlides(){const wrap=document.getElementById('slides');wrap.innerHTML=(settings.images.length?settings.images:defaultSettings.images).map((src,i)=>`<div class="slide ${i===0?'active':''}" style="background-image:url('${String(src).replace(/'/g,"%27")}')"></div>`).join('');slideIndex=0;clearInterval(slideTimer);slideTimer=setInterval(()=>{const slides=[...document.querySelectorAll('.slide')];if(!slides.length)return;slides[slideIndex].classList.remove('active');slideIndex=(slideIndex+1)%slides.length;slides[slideIndex].classList.add('active');},4200)}
+function openAdmin(){document.getElementById('adminModal').classList.add('show');const hasPass=!!localStorage.getItem('adminPassword');document.getElementById('setupNote').style.display=hasPass?'none':'block';document.getElementById('adminPasswordInput').value='';document.getElementById('loginView').classList.remove('hidden');document.getElementById('adminView').classList.add('hidden')}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
+function adminLogin(){const entered=document.getElementById('adminPasswordInput').value.trim();if(entered.length<4){alert('Bitte mindestens 4 Zeichen eingeben.');return}const saved=localStorage.getItem('adminPassword');if(!saved){localStorage.setItem('adminPassword',entered);showAdmin();return}if(entered===saved){showAdmin()}else alert('Falsches Passwort.')}
+function showAdmin(){document.getElementById('loginView').classList.add('hidden');document.getElementById('adminView').classList.remove('hidden');fillAdmin()}
+function showTab(name,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById('tab-'+name).classList.remove('hidden');document.querySelectorAll('.admin-tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function collectDraft(){return {personName:document.getElementById('setPersonName').value,personRole:document.getElementById('setPersonRole').value,personText:document.getElementById('setPersonText').value,heroTitle:document.getElementById('setHeroTitle').value,heroLead:document.getElementById('setHeroLead').value,aboutTitle:document.getElementById('setAboutTitle').value,aboutText:document.getElementById('setAboutText').value,competencies:document.getElementById('setCompetencies').value.split('\n').map(x=>x.trim()).filter(Boolean),bullets:document.getElementById('setBullets').value.split('\n').map(x=>x.trim()).filter(Boolean),primary:document.getElementById('setPrimary').value,secondary:document.getElementById('setSecondary').value,bg1:document.getElementById('setBg1').value,bg2:document.getElementById('setBg2').value,bg3:document.getElementById('setBg3').value,text:document.getElementById('setText').value,muted:document.getElementById('setMuted').value,navBg:document.getElementById('setNavBg').value,heroCardBg:document.getElementById('setHeroCardBg').value,panelBg:document.getElementById('setPanelBg').value,card:document.getElementById('setCard').value,cardBorder:document.getElementById('setCardBorder').value,inputBg:document.getElementById('setInputBg').value,buttonText:document.getElementById('setButtonText').value,star:document.getElementById('setStar').value,thanksBg:document.getElementById('setThanksBg').value,showPublic:document.getElementById('setShowPublic').checked,showName:document.getElementById('setShowName').checked};}
+function fillAdmin(){const map={setPersonName:'personName',setPersonRole:'personRole',setPersonText:'personText',setHeroTitle:'heroTitle',setHeroLead:'heroLead',setAboutTitle:'aboutTitle',setAboutText:'aboutText'};for(const [id,key] of Object.entries(map)){const el=document.getElementById(id);if(el)el.value=settings[key]||''}document.getElementById('setCompetencies').value=settings.competencies.join('\n');document.getElementById('setBullets').value=settings.bullets.join('\n');document.getElementById('setPrimary').value=settings.primary;document.getElementById('setSecondary').value=settings.secondary;['Bg1','Bg2','Bg3','Text','Muted','NavBg','HeroCardBg','PanelBg','Card','CardBorder','InputBg','ButtonText','Star','ThanksBg'].forEach(n=>{const key=n.charAt(0).toLowerCase()+n.slice(1);const el=document.getElementById('set'+n);if(el)el.value=settings[key]||defaultSettings[key]});document.getElementById('setShowPublic').checked=settings.showPublic;document.getElementById('setShowName').checked=settings.showName;updateLivePreview()}
+function updateLivePreview(){const d=collectDraft();const firstImage=(settings.images&&settings.images[0])||defaultSettings.images[0];const box=document.getElementById('livePreview');if(!box)return;box.style.setProperty('--preview-primary',d.primary);box.style.setProperty('--preview-secondary',d.secondary);box.style.background=d.panelBg;box.style.color=d.text;box.style.borderColor=d.cardBorder;document.getElementById('previewHero').style.setProperty('--preview-image',`url('${String(firstImage).replace(/'/g,'%27')}')`);document.getElementById('previewTag').textContent=settings.heroTag;document.getElementById('previewTitle').innerHTML=d.heroTitle||'';document.getElementById('previewLead').textContent=d.heroLead||'';document.getElementById('previewName').textContent=d.personName||'';document.getElementById('previewRole').textContent=d.personRole||'';document.getElementById('previewSkills').innerHTML=(d.competencies||[]).slice(0,3).map(x=>`<span>${escapeHtml(x)}</span>`).join('');document.getElementById('unsavedBadge')?.classList.add('show')}
+function applyPreview(){const d=collectDraft();applyTheme({...settings,...d});setText('heroLead',d.heroLead);document.getElementById('heroTitle').innerHTML=d.heroTitle;setText('personName',d.personName);setText('personRole',d.personRole);setText('personText',d.personText);setText('aboutTitle',d.aboutTitle);setText('aboutText',d.aboutText);document.getElementById('competencies').innerHTML=d.competencies.map(x=>`<div class="competency"><div class="icon">✚</div><h3>${escapeHtml(x)}</h3><p>Dieser Bereich ist Teil meiner persönlichen und professionellen Entwicklung.</p></div>`).join('');document.getElementById('bulletList').innerHTML=d.bullets.map(x=>`<li><span class="check">✓</span><span>${escapeHtml(x)}</span></li>`).join('');document.getElementById('visitorName').parentElement.style.display=d.showName?'block':'none';document.getElementById('reviewsPublic').style.display=d.showPublic?'block':'none';updateLivePreview()}
+
+function setPreset(name){const presets={
+ medical:{primary:'#0f766e',secondary:'#2563eb',bg1:'#e0f2fe',bg2:'#f8fafc',bg3:'#eefcf8',text:'#0f172a',muted:'#64748b',navBg:'#ffffff',heroCardBg:'#ffffff',panelBg:'#ffffff',card:'#ffffff',cardBorder:'#e2e8f0',inputBg:'#ffffff',buttonText:'#ffffff',star:'#f59e0b',thanksBg:'#dcfce7'},
+ dark:{primary:'#14b8a6',secondary:'#60a5fa',bg1:'#0f172a',bg2:'#111827',bg3:'#042f2e',text:'#f8fafc',muted:'#cbd5e1',navBg:'#111827',heroCardBg:'#111827',panelBg:'#111827',card:'#1e293b',cardBorder:'#334155',inputBg:'#0f172a',buttonText:'#ffffff',star:'#fbbf24',thanksBg:'#064e3b'},
+ warm:{primary:'#b45309',secondary:'#dc2626',bg1:'#ffedd5',bg2:'#fff7ed',bg3:'#fef3c7',text:'#1f2937',muted:'#6b7280',navBg:'#fff7ed',heroCardBg:'#ffffff',panelBg:'#ffffff',card:'#fffaf0',cardBorder:'#fed7aa',inputBg:'#ffffff',buttonText:'#ffffff',star:'#f59e0b',thanksBg:'#fef3c7'},
+ clean:{primary:'#1d4ed8',secondary:'#0f172a',bg1:'#dbeafe',bg2:'#ffffff',bg3:'#f8fafc',text:'#0f172a',muted:'#475569',navBg:'#ffffff',heroCardBg:'#ffffff',panelBg:'#ffffff',card:'#ffffff',cardBorder:'#dbe5ef',inputBg:'#ffffff',buttonText:'#ffffff',star:'#f59e0b',thanksBg:'#dbeafe'}
+};const p=presets[name];if(!p)return;Object.entries(p).forEach(([k,v])=>{const id='set'+k.charAt(0).toUpperCase()+k.slice(1);const el=document.getElementById(id);if(el)el.value=v});applyPreview();}
+function cancelPreview(){render();document.getElementById('unsavedBadge')?.classList.remove('show')}
+function saveSettings(){const d=collectDraft();settings={...settings,...d};saveLocal();render();document.getElementById('unsavedBadge')?.classList.remove('show');alert('Gespeichert.')}
+function addImageUrl(){const val=document.getElementById('imageUrl').value.trim();if(!val)return;settings.images.push(val);document.getElementById('imageUrl').value='';saveLocal();render()}
+function addImageFile(){const file=document.getElementById('imageFile').files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{settings.images.push(e.target.result);saveLocal();render();document.getElementById('imageFile').value=''};reader.readAsDataURL(file)}
+function renderAdminImageList(){const box=document.getElementById('adminImageList');if(!box)return;box.innerHTML=settings.images.map((src,i)=>`<div class="image-item"><span>${escapeHtml(src.slice(0,80))}</span><button class="small-btn danger" onclick="removeImage(${i})">Löschen</button></div>`).join('')||'<p style="color:#64748b">Keine Bilder vorhanden.</p>'}
+function removeImage(i){settings.images.splice(i,1);saveLocal();render()}
+function changePassword(){const a=document.getElementById('newPassword').value,b=document.getElementById('repeatPassword').value;if(a.length<4){alert('Das Passwort muss mindestens 4 Zeichen haben.');return}if(a!==b){alert('Die Passwörter stimmen nicht überein.');return}localStorage.setItem('adminPassword',a);document.getElementById('newPassword').value='';document.getElementById('repeatPassword').value='';alert('Passwort wurde geändert.')}
+function logoutAdmin(){document.getElementById('adminView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden')}
+function resetAll(){if(confirm('Wirklich alles zurücksetzen?')){localStorage.removeItem('portalSettings');settings=JSON.parse(JSON.stringify(defaultSettings));saveLocal();render()}}
+document.getElementById('ratingForm').addEventListener('submit',function(e){e.preventDefault();const form=e.target;const data=new FormData(form);fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()}).catch(()=>{});const rating=data.get('rating'),comment=data.get('comment'),name=data.get('name')||'Anonym';const local=JSON.parse(localStorage.getItem('localReviews')||'[]');local.unshift({rating,comment,name,date:new Date().toLocaleDateString('de-DE')});localStorage.setItem('localReviews',JSON.stringify(local.slice(0,10)));form.reset();document.getElementById('thanksBox').style.display='block';setTimeout(()=>document.getElementById('thanksBox').style.display='none',5000);renderPublicReviews();});
+function renderPublicReviews(){const box=document.getElementById('publicReviewsList');const local=JSON.parse(localStorage.getItem('localReviews')||'[]');box.innerHTML=local.map(r=>`<div class="review-card"><small>${escapeHtml(r.name)} · ${escapeHtml(r.date)}</small><div class="review-stars">${'★'.repeat(Number(r.rating)||0)}</div><p>${escapeHtml(r.comment)}</p></div>`).join('')||'<p style="color:#64748b">Noch keine öffentlichen Bewertungen auf diesem Gerät.</p>'}
+render();renderPublicReviews();
+setTimeout(()=>{document.querySelectorAll('#adminView input,#adminView textarea').forEach(el=>el.addEventListener('input',()=>{updateLivePreview();applyPreview();}));document.querySelectorAll('#adminView input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{updateLivePreview();applyPreview();}));},0);
+</script>
+</body>
+</html>
